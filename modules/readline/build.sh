@@ -3,19 +3,22 @@
 #
 build_readline()
 {
- [ -f "/etc/alpine-release" -a -f "$srcdir_readline/shlib/Makefile.in" ] &&
- {
-   rlmk="$srcdir_readline/shlib/Makefile.in"
+  export PKG_CONFIG_PATH="${prefix}/lib/pkgconfig"
+  mkdir -p "$PKG_CONFIG_PATH"
 
-   typeset ncurses="-L${prefix}\/lib -lncurses"
-   sed -i -e "s:SHLIB_LIBS = @SHLIB_LIBS@:SHLIB_LIBS = @SHLIB_LIBS@ ${ncurses}:" $rlmk
-   #ls -lt $rlmk
+  [ -f "/etc/alpine-release" -a -f "$srcdir_readline/shlib/Makefile.in" ] &&
+    {
+      rlmk="$srcdir_readline/shlib/Makefile.in"
 
-   # commenting until a proper option for debugging is added
-   #echo "Debug: lib in install target"
-   #ls -lt "$prefix/lib/"
- }
+      typeset ncurses="-L${prefix}\/lib -lncurses"
+      sed -i -e "s:SHLIB_LIBS = @SHLIB_LIBS@:SHLIB_LIBS = @SHLIB_LIBS@ ${ncurses}:" $rlmk
+      #ls -lt $rlmk
 
- build_gnuconf readline $srcdir_readline
- return $?
+      # commenting until a proper option for debugging is added
+      #echo "Debug: lib in install target"
+      #ls -lt "$prefix/lib/"
+    }
+
+  build_gnuconf readline $srcdir_readline
+  return $?
 }

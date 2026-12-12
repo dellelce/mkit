@@ -1,14 +1,16 @@
 build_xtrans()
 {
- typeset rc=0
+  typeset rc
 
- [ -d "${prefix}/lib/pkgconfig" ] && export PKG_CONFIG_PATH="${prefix}/lib/pkgconfig"]
- build_gnuconf xtrans $srcdir_xtrans; rc=$?
+  [ -d "${prefix}/lib/pkgconfig" ] && export PKG_CONFIG_PATH="${prefix}/lib/pkgconfig"]
 
- [ -f "${prefix}/share/pkgconfig/xtrans.pc" ] &&
- {
-  cp "${prefix}/share/pkgconfig/xtrans.pc" "${prefix}/lib/pkgconfig/xtrans.pc"
- }
+  build_gnuconf xtrans $srcdir_xtrans
+  rc=$?
 
- return $?
+  [ -f "${prefix}/share/pkgconfig/xtrans.pc" ] &&
+    {
+      cp "${prefix}/share/pkgconfig/xtrans.pc" "${prefix}/lib/pkgconfig/xtrans.pc"
+    }
+
+  return $rc
 }
