@@ -7,7 +7,7 @@
 
 ### ENV ###
 
-export srcget="0.0.14.12"
+export srcget="0.0.14.13"
 
 # vt100 family sequences
 export ESC=""
