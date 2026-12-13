@@ -390,4 +390,59 @@ hook()
   return 0
 }
 
+# have_profile: check if given profile exists
+have_profile()
+{
+  typeset pname="$1"
+
+  [ -n "$pname" ] && [ -f "$MKIT/profiles/${pname}/main.sh" ]
+}
+
+# use_profile: load (on demand) and execute a profile
+use_profile()
+{
+  typeset pname="$1"
+  typeset profile_file="" profile_func="" prev_active=""
+  typeset rc=0
+
+  [ -z "$pname" ] && {
+    echo "use_profile: profile name is required" >&2
+    return 1
+  }
+  shift
+
+  # guard against circular profile dependencies
+  case " ${_MKIT_ACTIVE_PROFILES:-} " in
+    *" ${pname} "*)
+      echo "use_profile: circular profile dependency detected: ${pname}" >&2
+      return 1
+      ;;
+  esac
+
+  profile_file="$MKIT/profiles/${pname}/main.sh"
+  profile_func="profile_${pname}"
+
+  if ! type "$profile_func" >/dev/null 2>&1; then
+    [ ! -f "$profile_file" ] && {
+      echo "use_profile: unknown profile '${pname}' (not found: ${profile_file})" >&2
+      return 1
+    }
+
+    . "$profile_file" || return $?
+
+    if ! type "$profile_func" >/dev/null 2>&1; then
+      echo "use_profile: ${profile_file} did not define ${profile_func}" >&2
+      return 1
+    fi
+  fi
+
+  prev_active="${_MKIT_ACTIVE_PROFILES:-}"
+  _MKIT_ACTIVE_PROFILES="${prev_active} ${pname}"
+  "$profile_func" "$@"
+  rc=$?
+  _MKIT_ACTIVE_PROFILES="${prev_active}"
+
+  return $rc
+}
+
 ### EOF ###

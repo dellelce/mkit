@@ -9,13 +9,13 @@ Download and Build (from source) complete stacks. The latest version available f
 
 ## PROFILES:
 
-"mkit" build software defined by a "profile", each profile is defined by a series of "modules" defined in
+"mkit" builds software defined by a "profile". Each profile is defined in its own directory under `profiles/` as:
 
 ```
-mkit.profiles.sh
+profiles/<name>/main.sh
 ```
 
-the modules themselves are defined in the ``modules`` directory.
+Profiles are loaded on demand via `use_profile <name>`, and the modules themselves are defined in the `modules` directory.
 
 Here follow a list of the supported profiles:
 

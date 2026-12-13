@@ -1,6 +1,6 @@
 profile_iftop()
 {
-  profile_gnubuild
+  use_profile gnubuild || return $?
   add_build_dep gettext
   add_build_dep flex
   add_run_dep libpcap

@@ -1,6 +1,6 @@
 profile_openscad()
 {
-  profile_opengl
+  use_profile opengl || return $?
   add_run_dep glew
   add_run_dep opencsg
   add_run_dep cgal

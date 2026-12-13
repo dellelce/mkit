@@ -126,13 +126,20 @@ export MKIT=$(getdirfullpath $(dirname $0))
 export srcgetUrl="https://github.com/dellelce/srcget/archive"
 
 . $MKIT/mkit.config.sh || exit $?
-. $MKIT/mkit.profiles.sh || exit $?
 
 mkit_setup_paths
 mkit_args $*
 
 . $MKIT/mkit.lib.sh || exit $?
 . $MKIT/mkit.build.sh || exit $?
+
+# validate requested profile before downloading srcget
+selected_profile="${profile:-default}"
+unset profile
+have_profile "$selected_profile" || {
+  echo "Unknown profile: ${selected_profile}" >&2
+  exit 1
+}
 
 echo "Install directory is ${prefix}"
 
@@ -142,11 +149,9 @@ get_srcget || {
   exit 1
 }
 
-# launch default profile if none is set already
-profile="${profile:-default}"
-profile_func="profile_${profile}"
-unset profile
-$profile_func
+# load and execute profile on demand
+use_profile "$selected_profile" || exit $?
+unset selected_profile
 run_build
 
 exit $?

@@ -1,6 +1,6 @@
 profile_gpaw()
 {
-  profile_python
+  use_profile python || return $?
 
   add_run_dep libxc
   add_run_dep lapack

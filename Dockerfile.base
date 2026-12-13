@@ -9,6 +9,7 @@ RUN  mkdir /app  && \
      apk add --no-cache  $PACKAGES
 
 COPY modules modules/
+COPY profiles profiles/
 COPY mkit*.sh ./
 
 RUN ls -lt

@@ -4,7 +4,7 @@ profile_opengl()
   #profile_gnubuild
 
   #xcbproto has some python code...
-  profile_pythonbuild
+  use_profile pythonbuild || return $?
   add_run_dep dri2proto
   add_run_dep glproto
   add_run_dep pciaccess

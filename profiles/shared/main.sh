@@ -1,8 +1,9 @@
 profile_shared()
 {
-  profile_gnudev
-  profile_python
-  profile_git
-  add_run_dep cmake
+  use_profile gnudev || return $?
+  use_profile python || return $?
+  use_profile git || return $?
+
   add_run_dep bison
+  add_run_dep cmake
 }

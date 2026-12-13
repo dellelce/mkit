@@ -1,6 +1,6 @@
 profile_openvpn()
 {
-  profile_gnudev
+  use_profile gnudev || return $?
   add_run_dep openssl
   add_run_dep lzo
   #we don't want you "linuxpam"
